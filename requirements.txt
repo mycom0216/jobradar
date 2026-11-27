@@ -1,0 +1,7 @@
+requests>=2.31
+beautifulsoup4>=4.12
+pytest>=8.0
+# --- 문서(PPTX/PDF/ERD) 빌드용 (docs 재생성 시에만 필요) ---
+python-pptx>=1.0
+matplotlib>=3.8
+pillow>=10.0

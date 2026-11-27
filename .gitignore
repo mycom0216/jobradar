@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+# 수집 결과 DB 는 재생성 가능하므로 커밋하지 않는다 (원본 JSON 은 data/collected_postings.json 으로 보관)
+data/jobradar.db
