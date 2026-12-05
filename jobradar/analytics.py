@@ -17,6 +17,7 @@ def count_by_site(conn: sqlite3.Connection) -> list[tuple[str, int]]:
     return [tuple(r) for r in conn.execute(sql)]
 
 
+# 같은 공고가 같은 키워드의 여러 실행에 잡혀도 DISTINCT로 한 번만 센다. 발견 행을 세는 사이트별 통계와 숫자의 의미가 다르다.
 def count_by_keyword(conn: sqlite3.Connection) -> list[tuple[str, int]]:
     """키워드별로 서로 다른 공고가 몇 건 발견됐는가."""
     sql = """SELECT k.keyword, COUNT(DISTINCT h.posting_id) FROM posting_hit h

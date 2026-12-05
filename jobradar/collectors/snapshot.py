@@ -47,6 +47,7 @@ class SnapshotCollector(BaseCollector):
         return (self.snapshot_dir / f"{self.site_code}.json").read_text(encoding="utf-8")
 
     def parse(self, raw: str, keyword: str) -> list[JobPosting]:
+        # 네트워크 수집을 하지 않는 어댑터도 JobPosting으로 출력한다. 상위 파이프라인이 파일과 실시간 원문의 차이를 알 필요가 없다.
         data = json.loads(raw)
         postings: list[JobPosting] = []
         for row in data["postings"]:

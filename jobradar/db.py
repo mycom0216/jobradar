@@ -92,6 +92,7 @@ def save_posting(conn: sqlite3.Connection, run_id: int, p: JobPosting, rank_no: 
     # 2) 중복 판별 -----------------------------------------------------------
     row = conn.execute("SELECT posting_id FROM job_posting WHERE dedup_key=?", (p.dedup_key,)).fetchone()
     is_new = row is None
+    # 마스터 신규 여부는 기업과 제목의 중복 키로 판별한다. 재발견이면 최초 출처·내용을 덮지 않고 마지막 발견 시각과 활성 상태를 갱신한다.
     if is_new:
         family = p.job_family or classify_job_family(p.title, p.tech_stack)
         cur = conn.execute(
@@ -119,6 +120,7 @@ def save_posting(conn: sqlite3.Connection, run_id: int, p: JobPosting, rank_no: 
     )
 
     # 4) 기술 스택 -----------------------------------------------------------
+    # 기술 이름과 공고 사이를 연결 테이블로 분리한다. 같은 이름을 한 번만 만들고 여러 공고에서 재사용한다.
     for tech in p.tech_stack:
         conn.execute("INSERT OR IGNORE INTO tech_stack(name) VALUES (?)", (tech,))
         tech_id = conn.execute("SELECT tech_id FROM tech_stack WHERE name=?", (tech,)).fetchone()["tech_id"]

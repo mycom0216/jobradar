@@ -62,6 +62,7 @@ def run_pipeline(
     """
     collectors = build_collectors()
     targets = list(sites) if sites else list(collectors)
+    # 수집 결과보다 먼저 실행 ID를 얻는다. 저장 단계에서 이 ID로 공고별 발견 이력과 실행 상태가 연결된다.
     summary = RunSummary(run_id=db.start_run(conn))
 
     # ── 1. 수집: 사이트 × 키워드 이중 루프 ─────────────────────────────────
@@ -71,6 +72,7 @@ def run_pipeline(
             summary.results.append(result)
 
     # ── 2. 저장: 한 트랜잭션으로 묶어 '반쯤 저장' 상태를 방지 ──────────────
+    # 느린 네트워크 수집을 끝낸 뒤 DB 트랜잭션을 시작한다. 공고와 발견·기술 연결이 일부만 저장되지 않게 묶되 요청 중에는 쓰기를 잡지 않는다.
     with db.transaction(conn):
         for result in summary.results:
             for rank, posting in enumerate(result.postings, start=1):

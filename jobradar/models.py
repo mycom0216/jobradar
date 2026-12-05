@@ -79,6 +79,7 @@ class JobPosting:
         raw = f"{self.company}|{self.title}".lower()
         raw = re.sub(r"\(주\)|㈜|주식회사|\(유\)", "", raw)  # 법인 표기 제거
         raw = re.sub(r"[\s\W_]+", "", raw)  # 공백/특수문자 제거
+        # 이 해시는 인증이나 암호화에 쓰이지 않는다. 기업·제목 기반 동일성 추정이라 제목이 같은 별도 채용을 합칠 가능성도 있다.
         return hashlib.sha1(raw.encode("utf-8")).hexdigest()
 
     def to_dict(self) -> dict:

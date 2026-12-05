@@ -96,6 +96,7 @@ def parse_deadline(text: Optional[str], today: Optional[date] = None) -> Optiona
         mo, d = map(int, m.groups())
         candidate = _safe_date(today.year, mo, d)
         # 이미 한참 지난 날짜(예: 11월에 01/05) → 내년으로 해석
+        # 연도 없는 날짜가 기준일보다 180일 넘게 과거라면 연말·연초 전환으로 보고 다음 해를 시도한다. 작은 과거 차이까지 무조건 다음 해로 바꾸지는 않는다.
         if candidate and (today - candidate).days > 180:
             candidate = _safe_date(today.year + 1, mo, d)
         return candidate
