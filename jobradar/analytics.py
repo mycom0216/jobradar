@@ -51,6 +51,7 @@ def career_distribution(conn: sqlite3.Connection) -> list[tuple[str, int]]:
 
 def closing_soon(conn: sqlite3.Connection, today: str, days: int = 7) -> list[sqlite3.Row]:
     """마감이 임박한(today ~ today+days) 공고, 마감일 순."""
+    # 양 끝 날짜를 포함한다. 마감일이 비어 있는 공고는 매칭되지 않으므로, 전체 유효 공고가 아니라 날짜가 확인된 임박 공고만 나타낸다.
     sql = """SELECT p.title, c.name AS company, p.deadline, p.source_url
              FROM job_posting p JOIN company c USING(company_id)
              WHERE p.deadline BETWEEN ? AND date(?, '+' || ? || ' day')
