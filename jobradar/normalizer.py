@@ -70,6 +70,8 @@ _ISO_RE = re.compile(r"(\d{4})-(\d{2})-(\d{2})")
 _MD_RE = re.compile(r"(\d{1,2})\s*[/.]\s*(\d{1,2})")
 
 
+# 연도 없이 월·일만 들어온 경우에는 기준일을 바꿔 결과를 검사하면 연말 경계의 해석을 확인할 수 있습니다.
+# 마감 날짜를 알 수 없는 값은 실제 날짜로 추정해 표시하는 것과 구분하세요.
 def parse_deadline(text: Optional[str], today: Optional[date] = None) -> Optional[date]:
     """다양한 마감일 표기를 :class:`datetime.date` 로 변환한다.
 
